@@ -1,0 +1,51 @@
+/* A small, jointed rig: eyes, head, shoulder, elbow, hip and foot move independently. */
+.storybook-child{overflow:visible;display:block;filter:drop-shadow(0 2px 1px #273b3228)}
+.storybook-child .sb-eyes{transform-box:fill-box;transform-origin:center;animation:sbBlink 6.3s infinite}
+.hero-b .storybook-child .sb-eyes,.toon-card:nth-child(2n) .sb-eyes{animation-delay:-2.7s}
+.storybook-child .sb-head{transform-box:view-box;transform-origin:100px 102px}
+.storybook-child .sb-upper{transform-box:view-box;transform-origin:100px 168px}
+.storybook-child .sb-leg,.storybook-child .sb-arm,.storybook-child .sb-forearm{transform-box:view-box;transform-origin:var(--joint-x) var(--joint-y)}
+.hero-toon .storybook-child .sb-upper,.room-child .storybook-child .sb-upper,.avatar:not(.moving) .storybook-child .sb-upper{animation:sbBreathe 4.8s ease-in-out infinite}
+.hero-toon .storybook-child .sb-head,.room-child .storybook-child .sb-head{animation:sbLook 7.2s ease-in-out infinite}
+.hero-b .storybook-child .sb-upper,.toon-card:nth-child(2n) .storybook-child .sb-upper{animation-delay:-1.8s}
+.hero-b .storybook-child .sb-head,.toon-card:nth-child(2n) .storybook-child .sb-head{animation-delay:-3.5s}
+.hero-toon .storybook-child .sb-arm:not(.sb-wave){animation:sbRestArm 5.6s ease-in-out infinite}
+.hero-toon .storybook-child .sb-arm.sb-right:not(.sb-wave){animation-delay:-1.9s}
+.storybook-child .sb-wave{animation:sbWaveShoulder 6.8s ease-in-out infinite}
+.storybook-child .sb-wave .sb-forearm{animation:sbWaveElbow 6.8s ease-in-out infinite}
+.avatar.moving .storybook-child .sb-leg.sb-left{animation:sbStride .46s ease-in-out infinite alternate}
+.avatar.moving .storybook-child .sb-leg.sb-right{animation:sbStride .46s -.46s ease-in-out infinite alternate}
+.avatar.moving .storybook-child .sb-arm.sb-left{animation:sbArmStride .46s -.46s ease-in-out infinite alternate}
+.avatar.moving .storybook-child .sb-arm.sb-right{animation:sbArmStride .46s ease-in-out infinite alternate}
+.avatar.moving .storybook-child .sb-figure{animation:sbStep .46s ease-in-out infinite alternate}
+.avatar.moving .storybook-child .sb-head{animation:sbWalkHead .92s ease-in-out infinite}
+.storybook-child.sb-boat .sb-head{animation:sbLook 8.4s ease-in-out infinite}
+.storybook-child.sb-boat .sb-upper{animation:sbRowBody 3.4s ease-in-out infinite!important}
+.storybook-child.sb-boat .sb-arm.sb-right,.storybook-child.sb-boat .sb-arm.sb-left{animation:sbRestArm 3.4s infinite!important}
+.storybook-child.sb-boat .sb-oar{transform-box:view-box;transform-origin:139px 146px;animation:sbRowOar 3.4s ease-in-out infinite}
+.avatar.moving .storybook-child.sb-boat .sb-figure{animation:none}
+.avatar.moving .storybook-child.sb-boat .sb-oar{animation-duration:1.2s}
+.cartoon-hero .hero-a{width:min(32%,312px);left:54%;bottom:2%}.cartoon-hero .hero-b{width:min(25%,240px);left:78%;bottom:2%}.toon-card .hero-toon{width:38%;left:43%;bottom:1%}
+.cartoon-hero .hero-copy{background:linear-gradient(90deg,#123b32f5,#123b32ce 30%,#123b3222 68%,transparent)}
+.toon-card .hero-toon .storybook-child{height:auto}
+.toon-arena .avatar:has(.storybook-child){width:clamp(108px,15.2%,185px);aspect-ratio:1;filter:drop-shadow(0 3px 2px #24372e44)}
+.zone-1 .avatar:has(.storybook-child){width:clamp(124px,18%,205px)}
+.toon-arena .avatar.moving:has(.storybook-child){animation:sbTravel .46s ease-in-out infinite alternate}
+.zone-1 .avatar.moving:has(.storybook-child){animation:sbSail 1.2s ease-in-out infinite alternate}
+@keyframes sbBlink{0%,37%,41%,73%,77%,100%{transform:scaleY(1)}39%,75%{transform:scaleY(.075)}}
+@keyframes sbBreathe{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(.65deg) scaleY(.985)}}
+@keyframes sbLook{0%,100%{transform:rotate(0)}35%{transform:rotate(1.6deg)}68%{transform:rotate(-1.4deg)}}
+@keyframes sbRestArm{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+@keyframes sbWaveShoulder{0%,100%{transform:rotate(0)}8%,82%{transform:rotate(-12deg)}91%{transform:rotate(0)}}
+@keyframes sbWaveElbow{0%,100%{transform:rotate(0)}8%,22%,46%,72%{transform:rotate(-132deg)}15%,34%,59%,82%{transform:rotate(-104deg)}91%{transform:rotate(0)}}
+@keyframes sbStride{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+@keyframes sbArmStride{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes sbStep{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+@keyframes sbWalkHead{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+@keyframes sbRowBody{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.8deg)}}
+@keyframes sbRowOar{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(8deg)}}
+@keyframes sbTravel{from{transform:translate(-50%,-74%) scaleX(var(--face,1))}to{transform:translate(-50%,-76%) scaleX(var(--face,1))}}
+@keyframes sbSail{from{transform:translate(-50%,-67%) scaleX(var(--face,1)) rotate(-.8deg)}to{transform:translate(-50%,-70%) scaleX(var(--face,1)) rotate(.8deg)}}
+@media(max-width:760px){.cartoon-hero .hero-a{width:40%;left:57%;max-width:240px}.cartoon-hero .hero-b{width:29%;left:78%;max-width:180px}.toon-card .hero-toon{width:39%;left:45%}}
+@media(max-width:480px){.cartoon-hero .hero-a{width:44%;left:49%;bottom:1%}.cartoon-hero .hero-b{display:block;width:35%;left:14%;bottom:1%}.toon-card .hero-toon{width:35%;left:47%}.toon-arena .avatar:has(.storybook-child){width:98px}.zone-1 .avatar:has(.storybook-child){width:122px}}
+@media(prefers-reduced-motion:reduce){.storybook-child *{animation:none!important}}
